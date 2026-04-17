@@ -1,4 +1,4 @@
-﻿/* ===== GLOBALS ===== */
+/* ===== GLOBALS ===== */
 
 
 html {
@@ -2032,5 +2032,20 @@ body {
 
   .footer_bottom p {
     font-size: 11px;
+  }
+}
+
+/* ===== Desktop 4-card grid fallback (clean ASCII) ===== */
+@media (min-width: 1025px) {
+  .we_flex {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 316px)) !important;
+    justify-content: center !important;
+    gap: clamp(16px, 1.8vw, 50px) !important;
+    padding: 0 24px;
+    flex-wrap: initial !important;
+  }
+  .what_we {
+    width: auto !important;
   }
 }

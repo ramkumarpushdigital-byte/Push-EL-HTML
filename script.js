@@ -98,10 +98,12 @@ document.addEventListener('DOMContentLoaded', () => {
   gsap.ticker.lagSmoothing(0);
 
   // ============ SCROLL SPY ============
-  const updateSpy = ({ scroll }) => {
+  const updateSpy = (e) => {
     if (spyLock) return;
+    // Lenis CDN may use 'scroll', 'animatedScroll', or neither
+    const scroll = (e && (e.scroll ?? e.animatedScroll)) ?? window.scrollY ?? 0;
     const navH = document.querySelector('.nav')?.offsetHeight ?? 1;
-    const triggerOffset = navH + window.innerHeight * 0.3;
+    const triggerOffset = navH + window.innerHeight * 0.25;
     let current = NAV_SECTIONS[0].id;
     NAV_SECTIONS.forEach(({ id }) => {
       const sec = document.getElementById(id);
@@ -112,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setActive(current);
   };
   lenis.on('scroll', updateSpy);
-  updateSpy({ scroll: 0 });
+  updateSpy({});
 
   // ============ NAV LINK CLICKS ============
   document.querySelectorAll('.nav_links a[data-section], .footer_links_grid a[data-section]').forEach(link => {
